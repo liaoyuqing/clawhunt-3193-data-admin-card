@@ -228,7 +228,7 @@ def main():
     # ---------- 10. 脱敏三类 + 打码示例 ----------
     td, hdrd = find_table(doc, ["字段", "默认打码", "示例"])
     fields = {"手机号": r"^1[3-9]\d\*{4}\d{4}$",
-              "微信号": r"^wxid_[a-z]{2}\*{4}$",
+              "微信号": r"^wxid_[a-z]\*{4}$",
               "证件号": r"^\d{6}\*{8}\d{4}$"}
     okd = td is not None
     seen_fields = {}
@@ -279,14 +279,19 @@ def main():
           "companies=%s patterns=%s" % (hit_companies or "none", viol or "none"))
 
     # ---------- 13. 正反面不串页 ----------
+    # 不同 PDF 生成器（LibreOffice / Word）对「① 标题」的空格保留不一致，比对前压掉全部空白
+    def flat(s):
+        return re.sub(r"\s+", "", s)
+
     front_markers = ["① 批量导入", "② 8 类常见校验错误"]
     back_markers = ["③ 查重合并", "④ 导出审批", "⑤ 脱敏规则", "⑥ AI 清洗建议"]
-    ok_split = (all(m in page_text[0] for m in front_markers)
-                and all(m in back_text for m in back_markers)
-                and all(m not in page_text[0] for m in back_markers))
+    fp0, bpt = flat(page_text[0]), flat(back_text)
+    ok_split = (all(flat(m) in fp0 for m in front_markers)
+                and all(flat(m) in bpt for m in back_markers)
+                and all(flat(m) not in fp0 for m in back_markers))
     check("layout.front_back_split", ok_split,
           "front_markers=%s back_markers=%s" % (
-              [m in page_text[0] for m in front_markers], [m in back_text for m in back_markers]))
+              [flat(m) in fp0 for m in front_markers], [flat(m) in bpt for m in back_markers]))
 
     # ---------- 汇总 ----------
     passed = sum(1 for _, ok, _ in results if ok)

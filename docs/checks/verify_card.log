@@ -9,21 +9,21 @@ PDF : build/3193-data-admin-card.pdf
 [PASS] docx.min_font_ge_9pt | min_font_pt=9.0 visible_runs=137 sizes={9.0: 5, 9.5: 4, 10.0: 118, 10.5: 2, 12.0: 6, 17.0: 2}
   font_histogram: 9.0pt x 5, 9.5pt x 4, 10.0pt x 118, 10.5pt x 2, 12.0pt x 6, 17.0pt x 2
 [PASS] pdf.page_count | pages=2
-[PASS] pdf.page1.a4 | 595.30 x 841.89 pt
-[PASS] pdf.page2.a4 | 595.30 x 841.89 pt
+[PASS] pdf.page1.a4 | 595.30 x 841.90 pt
+[PASS] pdf.page2.a4 | 595.30 x 841.90 pt
   page_sizes: 595.3x841.9; 595.3x841.9
-[PASS] pdf.text_extractable | chars_per_page=[1204, 1139]
-[PASS] pdf.min_span_ge_9pt | pdf_min_span_pt=9.0 spans=156
+[PASS] pdf.text_extractable | chars_per_page=[1131, 1088]
+[PASS] pdf.min_span_ge_9pt | pdf_min_span_pt=9.0 spans=199
 [PASS] front.import_5_steps | table_found=True rows=5 order=下载模板 > 填写 > 上传 > 查看校验报告 > 重传
   error_rows: 手机号格式错误 / 统一社会信用代码校验位错误 / 枚举值不合法 / 日期格式错误 / 必填项为空 / 文件内重复行 / 字段超长 / 文件编码错误
 [PASS] front.8_errors_with_fix | rows=8 missing=none
 [PASS] back.dedupe_6_steps_30d | rows=6 has_30d=True
 [PASS] back.export_approval_4 | rows=[['谁能申请', '数据管理员、数据分析岗可申请；须完成脱敏培训，并在申请单写明用途、字段范围、接收方']]
-[PASS] back.masking_3_fields | examples=手机号=138****5678, 微信号=wxid_ab****, 证件号=110101********1234
+[PASS] back.masking_3_fields | examples=手机号=138****5678, 微信号=wxid_a****, 证件号=110101********1234
 [PASS] back.ai_3_rules | rules=复核队列 / 不得直接对外 / 不计算金额
 [PASS] policy.no_client_or_pii | companies=none patterns=none
 [PASS] layout.front_back_split | front_markers=[True, True] back_markers=[True, True, True, True]
 
 CHECKS: 17/17 passed
-MIN_FONT_PT(源文件): 9.0 | PDF_PAGES: 2 | PAGE_SIZE: 595.30 x 841.89 pt
+MIN_FONT_PT(源文件): 9.0 | PDF_PAGES: 2 | PAGE_SIZE: 595.30 x 841.90 pt
 CARD_CHECK_OK

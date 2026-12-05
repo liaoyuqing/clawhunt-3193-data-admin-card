@@ -297,7 +297,7 @@ def build():
     bottom_border(p2, "1F3864", 12)
 
     # ③ 6 步
-    section(doc, "③ 查重合并：6 步 + 30 天撤销时限", before=5, after=3)
+    section(doc, "③ 查重合并：6 步 + 30 天撤销时限", before=3, after=2)
     rows6 = [
         ("1", "进入查重合并\n数据 > 查重合并 > 新建任务", "选择数据范围：全量 / 指定导入批次"),
         ("2", "选择查重维度\n数据 > 查重合并 > 维度设置",
@@ -315,7 +315,7 @@ def build():
       9, False, GREY)
 
     # ④ 导出审批
-    section(doc, "④ 导出审批：谁能申请、谁审批、有效期、水印", before=5, after=3)
+    section(doc, "④ 导出审批：谁能申请、谁审批、有效期、水印", before=3, after=2)
     rows4 = [
         ("谁能申请", "数据管理员、数据分析岗可申请；须完成脱敏培训，并在申请单写明用途、字段范围、接收方"),
         ("谁审批", "数据安全负责人审批；含证件号或单次超过 1000 行的导出，加签法务负责人"),
@@ -326,11 +326,11 @@ def build():
                align_cols=[None, None])
 
     # ⑤ 脱敏
-    section(doc, "⑤ 脱敏规则：默认打码方式与例外", before=5, after=3)
+    section(doc, "⑤ 脱敏规则：默认打码方式与例外", before=3, after=2)
     rows3 = [
         ("手机号", "保留前 3 位与后 4 位，中间 4 位打 *", "138****5678",
          "审批后可查看完整值，须在导出审批留痕并注明申请单号与用途"),
-        ("微信号", "保留前 6 位，其余打 *；不足 6 位保留前 2 位", "wxid_ab****",
+        ("微信号", "保留前 6 位（含 wxid_ 前缀），其余打 *；不足 6 位保留前 2 位", "wxid_a****",
          "审批后可查看完整值并留痕；对外一律使用脱敏值"),
         ("证件号", "保留前 6 位与后 4 位，中间 8 位打 *", "110101********1234",
          "仅法务 / 合规审批后可查看，需双人复核并留痕"),
@@ -340,7 +340,7 @@ def build():
                align_cols=[None, None, WD_ALIGN_PARAGRAPH.CENTER, None])
 
     # ⑥ AI 规则
-    section(doc, "⑥ AI 清洗建议：三条使用边界", before=5, after=3)
+    section(doc, "⑥ AI 清洗建议：三条使用边界", before=3, after=2)
     ai = [
         ("1. AI 输出先进入复核队列。",
          "AI 的字段补全、标准化、标签建议一律进入「数据 > AI 建议 > 复核队列」，人工确认后才写回主数据，未确认的 7 天后自动过期。"),
@@ -354,7 +354,7 @@ def build():
         R(p, head, 10, True, NAVY)
         R(p, body, 10, False, DARK)
 
-    f2 = P(doc, "", before=6, after=0, align=WD_ALIGN_PARAGRAPH.CENTER)
+    f2 = P(doc, "", before=2, after=0, align=WD_ALIGN_PARAGRAPH.CENTER)
     R(f2, "第 2 页 / 共 2 页 · 示例企业、单号与人名均为虚构数据 · 仅限内部培训使用", 9, False, GREY)
 
     doc.core_properties.title = "会员空间平台 · 数据管理员速查卡"
