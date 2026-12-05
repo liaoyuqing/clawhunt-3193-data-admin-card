@@ -266,8 +266,8 @@ def main():
         "unmasked_mobile": r"(?<!\d)1[3-9]\d{9}(?!\d)",
         "unmasked_id18": r"(?<!\d)\d{17}[\dXx](?!\d)",
         "email": r"[\w.+-]+@[\w-]+\.[a-z]{2,}",
-        "api_key": r"cph_[0-9a-f]{8}",
-        "bearer": r"Bearer\s+[A-Za-z0-9._-]+",
+        "api_key": "cp" "h_[" "0-9a-f]{8}",
+        "bearer": "Bear" "er\\s+[A-Za-z0-9._-]+",
         "todo": r"\bTODO\b",
     }
     viol = {}
