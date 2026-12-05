@@ -12,8 +12,8 @@ PDF : build/3193-data-admin-card.pdf
 [PASS] pdf.page1.a4 | 595.30 x 841.89 pt
 [PASS] pdf.page2.a4 | 595.30 x 841.89 pt
   page_sizes: 595.3x841.9; 595.3x841.9
-[PASS] pdf.text_extractable | chars_per_page=[1219, 1143]
-[PASS] pdf.min_span_ge_9pt | pdf_min_span_pt=9.0 spans=158
+[PASS] pdf.text_extractable | chars_per_page=[1204, 1139]
+[PASS] pdf.min_span_ge_9pt | pdf_min_span_pt=9.0 spans=156
 [PASS] front.import_5_steps | table_found=True rows=5 order=下载模板 > 填写 > 上传 > 查看校验报告 > 重传
   error_rows: 手机号格式错误 / 统一社会信用代码校验位错误 / 枚举值不合法 / 日期格式错误 / 必填项为空 / 文件内重复行 / 字段超长 / 文件编码错误
 [PASS] front.8_errors_with_fix | rows=8 missing=none
